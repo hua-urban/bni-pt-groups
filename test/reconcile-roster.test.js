@@ -26,6 +26,7 @@ const createMismatch = process.env.TEST_CREATE_MISMATCH === '1';
 const swapMember = process.env.TEST_SWAP_MEMBER === '1';
 let failedAttempts = 0;
 let notificationText = '';
+let beatSummary = '';
 const response = (body) => ({ ok: true, status: 200, text: async () => body });
 
 global.fetch = async (input) => {
@@ -57,6 +58,7 @@ global.fetch = async (input) => {
   if (endpoint === 'notify') {
     // 只記真正的通知；之後的 admin=recon 心跳不帶 text，不能把通知內容蓋掉。
     if (url.searchParams.get('admin') === 'notify') notificationText = url.searchParams.get('text') || '';
+    if (url.searchParams.get('admin') === 'recon') beatSummary = url.searchParams.get('summary') || '';
     return response(JSON.stringify({ ok: true, reason: 'sent' }));
   }
   throw new Error('Unexpected fixture endpoint');
@@ -70,6 +72,10 @@ process.on('beforeExit', () => {
     ' TEST_TOKEN_IN_MESSAGE=' + notificationText.includes(process.env.NOTIFY_TOKEN) + '\n'
   );
   process.stdout.write('TEST_NOTIFICATION=' + JSON.stringify(notificationText) + '\n');
+});
+// 全部一致時腳本直接 process.exit(0)，不會經過 beforeExit，心跳內容改在 exit 時輸出。
+process.on('exit', () => {
+  process.stdout.write('TEST_BEAT=' + JSON.stringify(beatSummary) + '\n');
 });
 
 require(scriptPath);
@@ -128,5 +134,15 @@ test('a copy with the same headcount but a different person is still reported', 
   assert.match(notification, /培訓進度回報/, 'one out plus one in must not cancel out to "all consistent"');
   assert.match(notification, /少了：陳大華/);
   assert.doesNotMatch(notification, /對外夥伴入口頁/, 'portal names come only from roster rows, like its count');
+  assert.equal(result.status, 0);
+});
+
+test('a fully consistent reconciliation records the real number of checked systems', () => {
+  const result = runReconciliation('');
+  const line = result.stdout.split('\n').find((l) => l.startsWith('TEST_BEAT=')) || 'TEST_BEAT=""';
+  const beat = JSON.parse(line.slice('TEST_BEAT='.length));
+
+  assert.match(result.stdout, /全部一致/);
+  assert.equal(beat, '名冊 4 處一致（1 人）', 'status must not claim more systems than were actually checked');
   assert.equal(result.status, 0);
 });
