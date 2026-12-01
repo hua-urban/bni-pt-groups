@@ -83,7 +83,7 @@ test('E 組九宮格每列的鏈陣列不會被當成多出來的人數', () => 
   }));
 
   assert.match(result.stdout, /E 組九宮格：3 人/, '多鏈列只能算一個人（2026-09-11 曾把 41 列數成 79）');
-  assert.equal(result.notificationText, null, '六處一致時不應發通知');
+  assert.equal(result.notificationText, null, '各處一致時不應發通知');
   assert.equal(result.status, 0);
 });
 
