@@ -49,7 +49,7 @@ async function withRetry(label, fn) {
   throw new Error(label + ' 連續 ' + MAX_ATTEMPTS + ' 次失敗：' + lastErr.message);
 }
 
-// ── 各處各自怎麼數─────────────────────────────────────────────────────
+// ── 各處各自怎麼數 ─────────────────────────────────────────────────────
 // 每一項回傳 { count, names }。names 用來算「少了誰」。
 
 async function countPtGroups(url) {
@@ -129,7 +129,7 @@ async function main() {
 
   // E 組九宮格列的是「非現役 E 組者」，人數天生比全分會少，不能直接比數字。
   // 改成檢查「基準有、它卻整個查不到的人」——它少的人應該都是 E 組成員，
-  // 真正要抓的是「新人入會後六處都沒補」，那種情況它也會缺。
+  // 真正要抓的是「新人入會後各處都沒補」，那種情況它也會缺。
   const mismatches = [];
 
   for (const r of results) {
