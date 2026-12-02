@@ -32,7 +32,8 @@
       "profession": "商業空間室內設計-新竹以北",
       "chains": [
         "C",
-        "D"
+        "D",
+        "E"
       ]
     },
     {
@@ -482,7 +483,7 @@
     }
   ],
   "schemaVersion": 2,
-  "rosterVersion": 7,
-  "effectiveAsOf": "2026-12-01",
-  "contentHash": "f61a8348d66a7ba1a181469513ebaf1240161bb756f0e8ca10e441cb04b0731f"
+  "rosterVersion": 8,
+  "effectiveAsOf": "2026-12-02",
+  "contentHash": "c77d1a70257268b31ba9a9cc5a29ad089bb9aa20225b97fc6e56529586c6e75a"
 }
