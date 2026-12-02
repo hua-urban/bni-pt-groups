@@ -559,10 +559,10 @@
 #ptBoardTools .search-wrap { max-width:480px; margin:12px 0 0; padding:0; }
 #ptBoardTools #searchInput { border:1px solid #d0d4da; box-shadow:none; border-radius:8px; }
 #ptBoardTools #searchHint { color:#5A6472; opacity:1; }
-#ptBoardTools .edit-bar { justify-content:flex-start; margin-top:8px; }
-#ptBoardTools .edit-btn { color:#a51c35; background:#fff; border-color:#b7b7b7; }
-#ptBoardTools .edit-btn:hover { background:#fff0f2; }
-#ptBoardTools .editor-identity { color:#5A6472; }
+#unassignedSection .edit-bar { justify-content:flex-start; margin:10px 0 0; padding:0; }
+#unassignedSection .edit-btn { color:#a51c35; background:#fff; border:1px solid #b7b7b7; }
+#unassignedSection .edit-btn:hover { background:#fff0f2; }
+#unassignedSection .editor-identity { color:#5A6472; text-align:left; }
 @media(max-width:760px) {
   #ptIntro .pt-container { padding-left:16px; padding-right:16px; }
   #ptIntro .pt-nav-inner { flex-wrap:wrap; gap:6px; padding-top:16px; padding-bottom:12px; }
@@ -694,11 +694,6 @@
     <input type="text" id="searchInput" placeholder="🔍 找我在哪組（輸入姓名或編號）">
     <div id="searchHint"></div>
   </div>
-  <div class="edit-bar">
-    <button type="button" id="editToggleBtn" class="edit-btn">組長編輯模式</button>
-    <button type="button" id="addGuestBtn" class="edit-btn add-guest-btn" hidden>＋ 新增組員</button>
-    <div id="editorIdentity" class="editor-identity" hidden></div>
-  </div>
 </header>
 
 <main>
@@ -707,6 +702,11 @@
   <div class="unassigned-section" id="unassignedSection">
     <h2>尚未分組<span class="unassigned-hint">這些夥伴尚未分組，可進編輯模式歸類</span></h2>
     <div class="unassigned-list" id="unassignedList"></div>
+    <div class="edit-bar">
+      <button type="button" id="editToggleBtn" class="edit-btn">組長編輯模式</button>
+      <button type="button" id="addGuestBtn" class="edit-btn add-guest-btn" hidden>＋ 新增組員</button>
+      <div id="editorIdentity" class="editor-identity" hidden></div>
+    </div>
   </div>
 
   <div class="board" id="board"></div>
