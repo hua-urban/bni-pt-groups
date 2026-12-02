@@ -481,20 +481,213 @@
   .toast.error { background: var(--red); }
 
 </style>
-<style id="hua-home-navigation-style">
-.hua-home-navigation { box-sizing: border-box; display: block; position: relative; width: 100%; margin: 0; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ded6d3; text-align: left; }
-.hua-home-navigation .hua-home-link { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; padding: 9px 16px; border: 1px solid #a51c35; border-radius: 6px; background: #fff; color: #a51c35; font: 700 15px/1.5 -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif; text-decoration: none; }
-.hua-home-navigation .hua-home-link:hover { background: #a51c35; color: #fff; }
-.hua-home-navigation .hua-home-link:focus-visible { outline: 3px solid #1f4e79; outline-offset: 3px; }
-@media print { .hua-home-navigation { display: none; } }
+<style id="pt-intro-style">
+/* Intro styles are contained here so the existing member board keeps its layout. */
+#ptIntro { --intro-red:#CF2030; background:#fff; color:#2D3440; }
+#ptIntro a { text-decoration:none; color:inherit; }
+#ptIntro button { font:inherit; cursor:pointer; }
+#ptIntro .pt-container { width:100%; max-width:1240px; margin:0 auto; padding:0 24px; }
+#ptIntro .pt-nav { background:#fff; border-bottom:1px solid #E4E6EA; box-shadow:0 1px 8px #1a1f290f; }
+#ptIntro .pt-nav-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:64px; }
+#ptIntro .pt-brand { display:flex; align-items:center; gap:10px; white-space:nowrap; font-size:15px; font-weight:700; color:#1A1F29; }
+#ptIntro .pt-brand img { width:44px; height:17px; display:block; }
+#ptIntro .pt-brand-divider { width:1px; height:22px; background:#AEB4BF; }
+#ptIntro .pt-brand em { color:var(--intro-red); font-style:normal; }
+#ptIntro .pt-nav-links { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+#ptIntro .pt-nav-links a { padding:10px 14px; font-size:14px; font-weight:500; color:#5A6472; }
+#ptIntro .pt-nav-links .pt-nav-cta { color:#fff; background:var(--intro-red); border-radius:4px; }
+#ptIntro .pt-nav-links a:hover { text-decoration:underline; }
+#ptIntro a:focus-visible, #ptIntro button:focus-visible { outline:3px solid #1f6bc1; outline-offset:4px; }
+#ptIntro .pt-hero { padding-top:44px; }
+#ptIntro .pt-hero-strip { text-align:center; margin-bottom:30px; }
+#ptIntro .pt-label { font-size:11px; font-weight:700; letter-spacing:.18em; color:#B11B2A; margin-bottom:12px; }
+#ptIntro .pt-title { font-family:'Noto Serif TC',serif; font-size:clamp(28px,5vw,48px); font-weight:700; color:#1A1F29; line-height:1.25; margin-bottom:6px; }
+#ptIntro .pt-subtitle { color:#5A6472; font-size:15px; letter-spacing:.04em; margin-bottom:10px; }
+#ptIntro .pt-slogan { font-size:14px; color:#5A6472; }
+#ptIntro .pt-carousel { position:relative; max-width:1100px; margin:auto; background:#111418; border-radius:12px 12px 0 0; overflow:hidden; }
+#ptIntro [data-intro-slide] { width:100%; aspect-ratio:16/9; }
+#ptIntro [data-intro-slide][hidden] { display:none; }
+#ptIntro #ptVideo { position:relative; width:100%; height:100%; min-height:inherit; background:#000; }
+#ptIntro #ptVideo iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+#ptIntro .pt-video-cover { position:absolute; inset:0; width:100%; height:100%; border:0; color:#fff; background:radial-gradient(ellipse at 30% 40%,#ffffff14,transparent 60%),linear-gradient(145deg,#CF2030,#A8192A); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px 42px; }
+#ptIntro .pt-play { display:flex; align-items:center; justify-content:center; width:80px; height:80px; border-radius:50%; background:#fff; box-shadow:0 6px 32px #0005; margin-bottom:24px; }
+#ptIntro .pt-play::after { content:''; border-top:18px solid transparent; border-bottom:18px solid transparent; border-left:30px solid var(--intro-red); margin-left:6px; }
+#ptIntro .pt-cover-title { font-family:'Noto Serif TC',serif; font-size:clamp(17px,2.4vw,26px); font-weight:700; line-height:1.4; margin-bottom:10px; }
+#ptIntro .pt-cover-hint { font-size:13px; letter-spacing:.08em; color:#fff; }
+#ptIntro .pt-dc-card { height:100%; display:grid; grid-template-columns:1fr .82fr; background:#111418; }
+#ptIntro .pt-dc-info { padding:32px 34px 32px 52px; display:flex; flex-direction:column; justify-content:center; color:#fff; min-width:0; }
+#ptIntro .pt-dc-role { font-size:16px; font-weight:700; border-left:3px solid #E8404F; padding-left:12px; margin-bottom:20px; }
+#ptIntro .pt-dc-role small { display:block; font-size:11px; letter-spacing:.16em; color:#b9bec6; }
+#ptIntro .pt-dc-name { font-size:32px; line-height:1.3; margin-bottom:20px; }
+#ptIntro .pt-dc-name span { font-size:18px; font-weight:500; color:#b9bec6; display:inline-block; }
+#ptIntro .pt-dc-creds { padding-left:19px; margin:0 0 18px; font-size:15px; line-height:1.7; color:#e3e4e6; }
+#ptIntro .pt-dc-creds li { margin-bottom:6px; }
+#ptIntro .pt-dc-creds li::marker { color:#E8404F; }
+#ptIntro .pt-dc-award { color:#F2C84B; }
+#ptIntro .pt-dc-motto { padding-top:16px; border-top:1px solid #ffffff30; font-size:13px; line-height:1.75; color:#c6c8cc; }
+#ptIntro .pt-dc-photo { position:relative; overflow:hidden; border-left:4px solid #D4AF5A; }
+#ptIntro .pt-dc-photo img { width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+#ptIntro .pt-dc-caption { position:absolute; left:0; right:0; bottom:0; padding:28px 18px 16px; background:linear-gradient(transparent,#000c); color:#fff; text-align:right; font-size:14px; }
+#ptIntro .pt-leadership { overflow:auto; height:100%; display:flex; align-items:center; }
+#ptIntro .pt-leadership picture { display:block; width:100%; }
+#ptIntro .pt-leadership img { display:block; width:100%; height:auto; }
+#ptIntro .pt-arrow { position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; background:#fffffff2; border:1px solid #d6d6d6; border-radius:50%; color:#2D3440; font-size:28px; line-height:1; box-shadow:0 2px 12px #0003; z-index:2; }
+#ptIntro .pt-prev { left:14px; } #ptIntro .pt-next { right:14px; }
+#ptIntro .pt-pages { display:flex; justify-content:center; gap:8px; padding:12px 16px; background:#fff; }
+#ptIntro .pt-pages button { border:1px solid #d0d4da; background:#fff; color:#5A6472; border-radius:999px; padding:8px 16px; font-size:13px; min-height:40px; }
+#ptIntro .pt-pages button[aria-current="true"], #ptIntro .pt-pages button.active { border-color:var(--intro-red); color:#B11B2A; background:#fff3f4; font-weight:700; }
+#ptIntro .pt-stats { background:var(--intro-red); color:#fff; }
+#ptIntro .pt-stat-grid { display:grid; grid-template-columns:repeat(4,1fr); }
+#ptIntro .pt-stat { text-align:center; padding:24px 12px; border-right:1px solid #ffffff30; }
+#ptIntro .pt-stat:last-child { border-right:0; }
+#ptIntro .pt-stat strong { display:block; font-family:'Noto Serif TC',serif; font-size:clamp(24px,4vw,36px); line-height:1.25; margin-bottom:4px; }
+#ptIntro .pt-stat small { font-size:.6em; font-weight:400; }
+#ptIntro .pt-stat span { font-size:12px; letter-spacing:.05em; }
+#ptIntro .pt-recruit { background:var(--intro-red); color:#fff; position:relative; overflow:hidden; border-top:1px solid #ffffff30; }
+#ptIntro .pt-recruit::before { content:''; position:absolute; right:-70px; top:-70px; width:260px; height:260px; border-radius:50%; background:#ffffff0f; pointer-events:none; }
+#ptIntro .pt-recruit-inner { position:relative; display:flex; align-items:center; justify-content:space-between; gap:32px; padding-top:44px; padding-bottom:44px; }
+#ptIntro .pt-recruit-copy { max-width:660px; }
+#ptIntro .pt-recruit-label { font-size:11px; letter-spacing:.2em; margin-bottom:10px; }
+#ptIntro .pt-recruit h2 { font-family:'Noto Serif TC',serif; font-size:clamp(22px,3vw,32px); line-height:1.4; margin-bottom:10px; }
+#ptIntro .pt-recruit p { font-size:14px; line-height:1.8; }
+#ptIntro .pt-recruit-action { flex-shrink:0; text-align:center; }
+#ptIntro .pt-recruit-action a { display:block; background:#fff; color:#B11B2A; border-radius:8px; padding:18px 32px; font-weight:700; box-shadow:0 4px 20px #0002; margin-bottom:10px; }
+#ptIntro .pt-recruit-action p { font-size:12px; }
+#ptBoardTools { max-width:1400px; margin:28px auto 0; padding:20px 20px 8px; background:transparent; color:#2D3440; text-align:left; border-top:1px solid #dedfe2; scroll-margin-top:16px; }
+#ptBoardTools .eyebrow { display:none; }
+#ptBoardTools h1 { font-family:'Noto Sans TC',sans-serif; font-size:18px; font-weight:700; }
+#ptBoardTools .search-wrap { max-width:480px; margin:12px 0 0; padding:0; }
+#ptBoardTools #searchInput { border:1px solid #d0d4da; box-shadow:none; border-radius:8px; }
+#ptBoardTools #searchHint { color:#5A6472; opacity:1; }
+#ptBoardTools .edit-bar { justify-content:flex-start; margin-top:8px; }
+#ptBoardTools .edit-btn { color:#a51c35; background:#fff; border-color:#b7b7b7; }
+#ptBoardTools .edit-btn:hover { background:#fff0f2; }
+#ptBoardTools .editor-identity { color:#5A6472; }
+@media(max-width:760px) {
+  #ptIntro .pt-container { padding-left:16px; padding-right:16px; }
+  #ptIntro .pt-nav-inner { flex-wrap:wrap; gap:6px; padding-top:16px; padding-bottom:12px; }
+  #ptIntro .pt-nav-links { width:100%; justify-content:space-between; gap:0; }
+  #ptIntro .pt-nav-links a { padding:10px 8px; font-size:13px; }
+  #ptIntro .pt-hero { padding-top:30px; }
+  #ptIntro .pt-hero-strip { margin-bottom:24px; }
+  #ptIntro .pt-play { width:56px; height:56px; margin-bottom:16px; }
+  #ptIntro .pt-play::after { border-top-width:13px; border-bottom-width:13px; border-left-width:22px; }
+  #ptIntro .pt-cover-hint { font-size:11px; }
+  #ptIntro .pt-video-cover { padding:20px 38px; }
+  #ptIntro .pt-arrow { width:32px; height:32px; font-size:24px; }
+  #ptIntro .pt-prev { left:6px; } #ptIntro .pt-next { right:6px; }
+  #ptIntro [data-intro-slide="advisor"] { aspect-ratio:auto; }
+  #ptIntro .pt-dc-card { grid-template-columns:1fr; }
+  #ptIntro .pt-dc-photo { order:-1; height:220px; border-left:0; border-bottom:3px solid #D4AF5A; }
+  #ptIntro .pt-dc-photo img { object-position:center 24%; }
+  #ptIntro .pt-dc-info { padding:24px 38px; }
+  #ptIntro .pt-dc-name { font-size:25px; margin-bottom:14px; }
+  #ptIntro .pt-dc-role { margin-bottom:14px; }
+  #ptIntro .pt-dc-creds { font-size:13px; }
+  #ptIntro .pt-pages { gap:6px; padding:12px 0; }
+  #ptIntro .pt-pages button { padding:8px 12px; font-size:12px; }
+  #ptIntro .pt-stat-grid { grid-template-columns:repeat(2,1fr); }
+  #ptIntro .pt-stat { padding:20px 8px; border-bottom:1px solid #ffffff30; }
+  #ptIntro .pt-stat:nth-child(2) { border-right:0; }
+  #ptIntro .pt-stat:nth-child(n+3) { border-bottom:0; }
+  #ptIntro .pt-recruit-inner { flex-direction:column; align-items:stretch; gap:24px; padding-top:32px; padding-bottom:32px; }
+  #ptIntro .pt-recruit-action p { text-align:center; }
+  #ptBoardTools { margin-top:20px; padding-left:16px; padding-right:16px; }
+}
+@media print { #ptIntro { display:none; } }
 </style>
 </head>
 <body>
-<div class="hua-home-navigation" role="navigation" aria-label="華都更網站導覽">
-  <a class="hua-home-link" href="https://hua-urban.github.io/">← 回華都更首頁</a>
+<div id="ptIntro">
+  <nav class="pt-nav" aria-label="華都更網站導覽">
+    <div class="pt-container pt-nav-inner">
+      <a class="pt-brand" href="https://hua-urban.com/" aria-label="BNI 華都更首頁">
+        <picture><source srcset="https://hua-urban.com/assets/bni-logo.webp" type="image/webp"><img src="https://hua-urban.com/assets/bni-logo.png" width="44" height="17" alt="BNI"></picture>
+        <span class="pt-brand-divider" aria-hidden="true"></span><span>華都更 <em>Hua Urban+</em></span>
+      </a>
+      <div class="pt-nav-links">
+        <a href="/#calendar">近期活動</a>
+        <a href="/#msp">培訓快訊</a>
+        <a href="/#powerteam">組聚</a>
+        <a href="/#roster">名冊</a>
+        <a href="/#property-intake">需求登錄</a>
+        <a href="#ptBoardTools">分組名單 ↓</a>
+        <a href="https://hua-urban.com/guest/" class="pt-nav-cta" target="_blank" rel="noopener">加入詢問</a>
+      </div>
+    </div>
+  </nav>
+  <section class="pt-hero" aria-labelledby="ptIntroTitle">
+    <div class="pt-container">
+      <div class="pt-hero-strip">
+        <div class="pt-label">第一屆 · 2026 正式成會</div>
+        <h2 class="pt-title" id="ptIntroTitle">BNI 華都更分會</h2>
+        <p class="pt-subtitle">Hua Urban+</p>
+        <p class="pt-slogan">都市更新 · 產業整合 · 夥伴共榮</p>
+      </div>
+      <div class="pt-carousel" aria-roledescription="輪播" aria-label="認識華都更">
+        <div data-intro-slide="video" role="group" aria-label="第 1 張，共 3 張：分會形象影片">
+          <div id="ptVideo">
+            <a href="https://www.youtube.com/watch?v=h_OW0u4A59k" class="pt-video-cover" aria-label="播放華都更分會形象影片">
+              <span class="pt-play" aria-hidden="true"></span>
+              <span class="pt-cover-title">華都更 — 要讓都更真正動起來</span>
+              <span class="pt-cover-hint">點擊播放分會形象影片</span>
+            </a>
+          </div>
+        </div>
+        <div data-intro-slide="advisor" role="group" aria-label="第 2 張，共 3 張：董事顧問" hidden>
+          <div class="pt-dc-card">
+            <div class="pt-dc-info">
+              <div class="pt-dc-role">董事顧問 DC<small>DIRECTOR CONSULTANT</small></div>
+              <h3 class="pt-dc-name">邱碩鈺 <span>Ellie Chiu</span></h3>
+              <ul class="pt-dc-creds">
+                <li><strong>華地產鑽石分會</strong>｜新北市西B區會員 2025–迄今</li>
+                <li>2025 年新北市西B區 <strong>區域年度引薦金額第一名</strong></li>
+                <li>華地產 創會秘書財務 ・ 第二屆主席</li>
+                <li><strong>House123</strong> 創辦人暨執行長（2012–迄今）</li>
+                <li class="pt-dc-award">★ 一金質獎章</li>
+              </ul>
+              <p class="pt-dc-motto"><strong>核心理念</strong>　篩選大於說服；事先說明，別事後解釋。付出者收穫，收穫者再付出，大付出者要有大收穫。順流創造，只要出發就能到達 ── 利他，才是真利己；人生積極主動最快樂。</p>
+            </div>
+            <div class="pt-dc-photo"><img src="https://hua-urban.com/assets/ellie-portrait.jpg" alt="董事顧問 邱碩鈺 Ellie Chiu" loading="lazy" width="680" height="785"><div class="pt-dc-caption">邱碩鈺 Ellie Chiu<br>BNI 華都更分會 董事顧問</div></div>
+          </div>
+        </div>
+        <div data-intro-slide="leadership" role="group" aria-label="第 3 張，共 3 張：第二屆領導團隊" hidden>
+          <a class="pt-leadership" href="https://hua-urban.com/assets/hero-leadership-20260924.jpg" target="_blank" rel="noopener" aria-label="開啟第二屆領導團隊完整圖片，可放大查看">
+            <picture><source srcset="https://hua-urban.com/assets/hero-leadership-20260924.webp" type="image/webp"><img src="https://hua-urban.com/assets/hero-leadership-20260924.jpg" alt="BNI 華都更分會第二屆領導團隊與會員名冊；點擊圖片可放大查看" width="1600" height="900" loading="lazy"></picture>
+          </a>
+        </div>
+        <button type="button" class="pt-arrow pt-prev" data-intro-step="-1" aria-label="上一張">‹</button>
+        <button type="button" class="pt-arrow pt-next" data-intro-step="1" aria-label="下一張">›</button>
+      </div>
+      <div class="pt-pages" aria-label="選擇介紹內容">
+        <button type="button" data-intro-index="0" aria-current="true">分會影片</button>
+        <button type="button" data-intro-index="1">董事顧問</button>
+        <button type="button" data-intro-index="2">領導團隊</button>
+      </div>
+    </div>
+  </section>
+  <section class="pt-stats" aria-label="分會數據">
+    <div class="pt-container pt-stat-grid">
+      <div class="pt-stat"><strong>53 <small>位</small></strong><span>現任夥伴</span></div>
+      <div class="pt-stat"><strong>白金</strong><span>分會等級</span></div>
+      <div class="pt-stat"><strong>2026</strong><span>成會年份</span></div>
+      <div class="pt-stat"><strong>5 <small>條</small></strong><span>產業鏈</span></div>
+    </div>
+  </section>
+  <section class="pt-recruit" aria-labelledby="ptRecruitTitle">
+    <div class="pt-container pt-recruit-inner">
+      <div class="pt-recruit-copy">
+        <div class="pt-recruit-label">JOIN HUA URBAN+</div>
+        <h2 id="ptRecruitTitle">對華都更有興趣嗎？<br>一起把人脈變成共同把事情做成的力量</h2>
+        <p>華都更聚焦都市更新與老屋改建產業鏈，整合地主、設計、建材、法律、金融等跨業夥伴，透過互相推薦創造真實商機。如果你也在這條產業鏈上，歡迎了解如何以來賓身份參與我們的線上例會。</p>
+      </div>
+      <div class="pt-recruit-action"><a href="https://hua-urban.com/guest/" target="_blank" rel="noopener">預約來賓體驗 ↗</a><p>歡迎推薦優質夥伴，一同參與線上例會</p></div>
+    </div>
+  </section>
 </div>
+<script src="./intro-video.js" defer></script>
 
-<header>
+<header id="ptBoardTools">
   <div class="eyebrow">BNI Hua Urban+ Renewal Chapter</div>
   <h1>PowerTeam 產業鏈分組看板</h1>
   <div class="search-wrap">
