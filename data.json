@@ -20,7 +20,7 @@
     {
       "id": 3,
       "name": "劉羿岑",
-      "profession": "節能減碳顧問",
+      "profession": "永續與 AI 協作教練",
       "chains": [
         "D",
         "E"
@@ -88,7 +88,7 @@
     {
       "id": 11,
       "name": "陳靖薇",
-      "profession": "包租代管-台北市內湖、松山區",
+      "profession": "出租房軟裝顧問－雙北區",
       "chains": [
         "B",
         "D"
@@ -279,7 +279,7 @@
     {
       "id": 35,
       "name": "陳昭男",
-      "profession": "都更土地開發-台北市",
+      "profession": "都更土地開發－台北市信義區",
       "chains": [
         "A"
       ]
@@ -483,7 +483,7 @@
     }
   ],
   "schemaVersion": 2,
-  "rosterVersion": 8,
+  "rosterVersion": 11,
   "effectiveAsOf": "2026-12-09",
-  "contentHash": "c52aede6161106b8edd8a5c51779c3ccd719d912948394a98225081af179ef6f"
+  "contentHash": "1d56ab2e65a60d4cf7e1f30004661db8a6d0a651c3a8e205e11c0bb25876c42d"
 }
