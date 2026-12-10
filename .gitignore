@@ -9,3 +9,6 @@ gas/
 # 一般雜項
 .DS_Store
 Thumbs.db
+
+# 後端網址檢查在本機跑出的報告，每次重產，不進版本紀錄
+backend-audit-report.json
