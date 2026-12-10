@@ -1,0 +1,26 @@
+name: 單元測試
+
+# 目的：改壞了要有人擋。推上來或開 PR 時跑 repo 內全部 node 測試（共 38 項左右），
+# 紅燈就是有東西壞了。純本機測試，不連任何外部服務、不需要祕密。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.5'
+      # 注意：資料夾要用萬用字元，`node --test test/` 加資料夾名會失敗。
+      - name: 名冊同步與對帳測試
+        run: node --test test/*.test.js
+      - name: 組別編輯器測試
+        run: node --test tests/*.cjs
