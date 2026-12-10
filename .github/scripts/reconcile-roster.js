@@ -148,7 +148,10 @@ async function main() {
     // 人數相同不代表名單相同：同一週一人退會、一人入會，只改了數字對得上的那一半，
     // 光比人數會互相抵銷、判成一致。所以人數對得上也要比名字。
     const missing = missingFrom(baseline.names, r.names);
-    if (r.count !== baseline.count || missing.length > 0) {
+    // 反方向也要列：副本裡留著基準已沒有的人（退會沒刪），通知才講得出該刪誰。
+    // 2026-09-08 培訓系統就是多留了三位退會者，只報人數得自己逐一比對。
+    const extra = missingFrom(r.names, baseline.names);
+    if (r.count !== baseline.count || missing.length > 0 || extra.length > 0) {
       mismatches.push({
         name: r.name,
         detail: r.count !== baseline.count
@@ -156,6 +159,7 @@ async function main() {
           : `人數同為 ${r.count} 人，但名單不同`,
         fix: r.fix,
         missing,
+        extra,
       });
     }
   }
@@ -176,6 +180,9 @@ async function main() {
     lines.push(`❌ ${m.name}：${m.detail}`);
     if (m.missing && m.missing.length > 0 && m.missing.length <= 5) {
       lines.push(`   少了：${m.missing.join('、')}`);
+    }
+    if (m.extra && m.extra.length > 0 && m.extra.length <= 5) {
+      lines.push(`   多了：${m.extra.join('、')}`);
     }
     lines.push(`   要改：${m.fix}`);
     lines.push('');

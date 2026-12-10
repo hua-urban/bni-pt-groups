@@ -147,3 +147,31 @@ test('人數相同但真的換了一個人時，通知列出少了誰與該改�
   assert.doesNotMatch(result.notificationText, /對外夥伴入口頁/);
   assert.doesNotMatch(result.notificationText, /test-only-notify-token/);
 });
+
+test('副本留著基準已沒有的人（退會沒刪）時，通知列出多了誰', () => {
+  const baseline = ['王小明', '陳大華'];
+  const result = run(bodiesFor({
+    baseline,
+    training: ['王小明', '陳大華', '李退會'],
+    eteamRows: baseline.map((n) => `["${n}","專業",["A"]]`),
+  }));
+
+  assert.ok(result.notificationText);
+  assert.match(result.notificationText, /❌ 培訓進度回報：3 人，基準是 2 人/);
+  assert.match(result.notificationText, /多了：李退會/);
+  assert.doesNotMatch(result.notificationText, /少了：/, '沒有缺人時不該出現少了');
+  assert.equal(result.status, 0);
+});
+
+test('人數相同但副本多一人、少一人時，兩邊名字都列出', () => {
+  const baseline = ['王小明', '陳大華'];
+  const result = run(bodiesFor({
+    baseline,
+    portal: ['王小明', '李退會'],
+    eteamRows: baseline.map((n) => `["${n}","專業",["A"]]`),
+  }));
+
+  assert.match(result.notificationText, /❌ 對外夥伴入口頁：人數同為 2 人，但名單不同/);
+  assert.match(result.notificationText, /少了：陳大華/);
+  assert.match(result.notificationText, /多了：李退會/);
+});
