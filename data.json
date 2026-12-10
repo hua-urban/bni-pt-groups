@@ -448,6 +448,12 @@
       "chains": [
         "B"
       ]
+    },
+    {
+      "id": 59,
+      "name": "鍾欣芸",
+      "profession": "仲介經紀人-台北市南港區",
+      "chains": []
     }
   ],
   "groups": [
@@ -483,7 +489,7 @@
     }
   ],
   "schemaVersion": 2,
-  "rosterVersion": 11,
+  "rosterVersion": 12,
   "effectiveAsOf": "2026-12-10",
-  "contentHash": "ce72eccbf73ac49144de866315ae8506c91bd8f76717f1afc109bc314c0f7166"
+  "contentHash": "2eb2726a6dfdbaeaf3f7f23c86779751e09128b99a0218292ad1d1567217a9ea"
 }
