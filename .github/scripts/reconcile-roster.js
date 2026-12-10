@@ -195,7 +195,7 @@ async function main() {
 
   lines.push('完整的異動檢查表在名冊正本筆記裡（會員異動要改哪幾處）。');
 
-  await notify(lines.join('\n'), 'roster-mismatch');
+  const sent = await notify(lines.join('\n'), 'roster-mismatch');
   const summary = errors.length > 0
     ? `名冊對帳未完成，${errors.length} 處無法讀取`
     : `名冊對帳發現 ${mismatches.length} 處落差`;
@@ -203,6 +203,12 @@ async function main() {
 
   // 名冊落差是成功完成的檢查；端點取不到資料則代表本次未完成核對。
   if (errors.length > 0) process.exitCode = 1;
+  // 有落差、通知卻沒送出去：只印在 log 沒人會看，等於漏報。讓這次排程失敗，GitHub 才會寄失敗信。
+  // 限定「有落差」才失敗，平常無落差不會出現假失敗（見 notify 的說明：通知失敗平常不拖垮對帳）。
+  if (mismatches.length > 0 && !sent) {
+    console.log('\n❌ 名冊有落差但通知沒送出去，本次排程標記失敗，請看上面的對帳結果。');
+    process.exitCode = 1;
+  }
 }
 
 // 基準有、對方沒有的人。兩邊命名格式不完全一致（有人帶英文別名、有人帶括號），
@@ -222,16 +228,19 @@ async function notify(text, key) {
   const token = process.env.NOTIFY_TOKEN;
   if (!url || !token) {
     console.log('\n[notify] 未設定通知端點，只輸出到 log：\n' + text);
-    return;
+    return false;
   }
   try {
     const u = url + '?admin=notify&t=' + encodeURIComponent(token) +
       '&key=' + encodeURIComponent(key) + '&text=' + encodeURIComponent(text);
     const res = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     console.log('\n[notify] 送出結果：HTTP ' + res.status + ' ' + (await res.text()).slice(0, 200));
+    return res.ok;
   } catch (err) {
-    // 通知送不出去不得讓對帳整支失敗——對帳結果已經寫在 log 裡了。
-    console.log('\n[notify] 送出失敗（不影響對帳結果）：' + err.message);
+    // 通知送不出去不得讓「各處一致」或「端點取不到」的對帳整支失敗——對帳結果已經寫在 log 裡了。
+    // 只有「有落差又沒送出」由 main 判成失敗，這裡回報有沒有送成。
+    console.log('\n[notify] 送出失敗：' + err.message);
+    return false;
   }
 }
 

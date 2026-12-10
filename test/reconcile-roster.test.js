@@ -24,6 +24,7 @@ process.env.NOTIFY_TOKEN = 'test-only-notify-token';
 const failedEndpoint = process.env.TEST_FAIL_ENDPOINT;
 const createMismatch = process.env.TEST_CREATE_MISMATCH === '1';
 const swapMember = process.env.TEST_SWAP_MEMBER === '1';
+const notifyMode = process.env.TEST_NOTIFY_MODE || 'ok';
 let failedAttempts = 0;
 let notificationText = '';
 let beatSummary = '';
@@ -56,6 +57,10 @@ global.fetch = async (input) => {
       : 'const BRANCH_ROSTER = [\n ["Demo", "專業", ["A"]]\n];');
   }
   if (endpoint === 'notify') {
+    if (notifyMode === 'throw') throw new Error('network down');
+    if (notifyMode === 'http500' && url.searchParams.get('admin') === 'notify') {
+      return { ok: false, status: 500, text: async () => 'boom' };
+    }
     // 只記真正的通知；之後的 admin=recon 心跳不帶 text，不能把通知內容蓋掉。
     if (url.searchParams.get('admin') === 'notify') notificationText = url.searchParams.get('text') || '';
     if (url.searchParams.get('admin') === 'recon') beatSummary = url.searchParams.get('summary') || '';
@@ -81,7 +86,7 @@ process.on('exit', () => {
 require(scriptPath);
 `;
 
-function runReconciliation(failingEndpoint, createMismatch = false, swapMember = false) {
+function runReconciliation(failingEndpoint, createMismatch = false, swapMember = false, notifyMode = 'ok') {
   const result = spawnSync(process.execPath, ['-e', runner, scriptPath], {
     encoding: 'utf8',
     timeout: 5000,
@@ -90,6 +95,7 @@ function runReconciliation(failingEndpoint, createMismatch = false, swapMember =
       TEST_FAIL_ENDPOINT: failingEndpoint,
       TEST_CREATE_MISMATCH: createMismatch ? '1' : '0',
       TEST_SWAP_MEMBER: swapMember ? '1' : '0',
+      TEST_NOTIFY_MODE: notifyMode,
     },
   });
   assert.ifError(result.error);
@@ -145,4 +151,18 @@ test('a fully consistent reconciliation records the real number of checked syste
   assert.match(result.stdout, /全部一致/);
   assert.equal(beat, '名冊 4 處一致（1 人）', 'status must not claim more systems than were actually checked');
   assert.equal(result.status, 0);
+});
+
+test('a roster mismatch whose notification cannot be delivered fails the run', () => {
+  for (const mode of ['throw', 'http500']) {
+    const result = runReconciliation('', true, false, mode);
+    assert.match(result.stdout, /TEST_EXIT=1 /, mode);
+    assert.equal(result.status, 1, 'a gap nobody was told about must turn the workflow red (' + mode + ')');
+  }
+});
+
+test('a consistent reconciliation stays green even when the notify endpoint is down', () => {
+  const result = runReconciliation('', false, false, 'throw');
+  assert.match(result.stdout, /全部一致/);
+  assert.equal(result.status, 0, 'no gap means no false failure');
 });
