@@ -35,7 +35,9 @@ jobs:
 
       - name: 抓取 GAS 最新名單並驗證後寫入 data.json
         env:
-          GAS_URL: https://script.google.com/macros/s/AKfycbxDLC_mhRaLhlycnLWhRmdTdI9HU6BHQEXhdANMZL0aF0yTTrMzvxHi0u-YyHMJCP9Jzg/exec
+          # 2026-12-10 改讀分會中央名冊端點（與 index.html 的 GAS_URL 同一個）。
+          # 切換前實測舊部署 AKfycbxDLC… 與中央端點回應逐位元組相同（rosterVersion 12、contentHash 一致）。
+          GAS_URL: https://script.google.com/macros/s/AKfycbwFOmaT_WgI1cCUWDBi4rAVhnrAuu1_dtRx2mvIDSlUCL8rVEowTrcWi6uj8gd3wjGE/exec
           ALLOW_HEADCOUNT_DROP: ${{ inputs.allow_headcount_drop }}
         run: node .github/scripts/sync-roster.js
 

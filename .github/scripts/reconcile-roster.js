@@ -20,7 +20,8 @@ const FETCH_TIMEOUT_MS = 30000;
 const MAX_ATTEMPTS = 4;
 const RETRY_DELAY_MS = [3000, 8000, 20000];
 
-// 基準：PowerTeam 的 Google 試算表。它是唯一有正式寫入機制、有快照、有稽核軌跡的一份。
+// 基準：分會中央名冊（PT_GAS_URL＝中央端點，看板 index.html 也讀它）。它是唯一有正式寫入機制、有快照、有稽核軌跡的一份。
+// 顯示名稱沿用「PowerTeam 組別管理」，避免通知與去重鍵的文字跟著變。
 const BASELINE = 'PowerTeam 組別管理';
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
@@ -94,7 +95,7 @@ async function countETeam(url) {
 async function main() {
   const S = process.env;
   const targets = [
-    { name: BASELINE,          run: () => countPtGroups(S.PT_GAS_URL),    fix: 'Sheet Members 正本，用 addMember／removeMember API' },
+    { name: BASELINE,          run: () => countPtGroups(S.PT_GAS_URL),    fix: '分會中央名冊正本，從會員與網站管理（中央會員管理流程）新增或退會' },
     { name: '對外夥伴入口頁',   run: () => countPortal(S.PORTAL_URL),     fix: 'hua-urban.github.io 的 index.html，四處都要改' },
     { name: '培訓進度回報',     run: () => countTraining(S.TRAINING_URL),  fix: 'bni-training/gas/Code.gs 的 ROSTER，改完要 clasp deploy' },
     { name: 'E 組九宮格',       run: () => countETeam(S.ETEAM_URL),        fix: 'e-team-grid/index.html 的 BRANCH_ROSTER（只列非 E 組者）' },

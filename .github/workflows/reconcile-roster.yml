@@ -39,7 +39,8 @@ jobs:
       - name: 對帳
         env:
           # 唯讀端點，本來就是公開的（前端 JS 裡看得到），不需要當祕密管理。
-          PT_GAS_URL: https://script.google.com/macros/s/AKfycbxDLC_mhRaLhlycnLWhRmdTdI9HU6BHQEXhdANMZL0aF0yTTrMzvxHi0u-YyHMJCP9Jzg/exec
+          # 2026-12-10 改讀分會中央名冊端點（與 index.html 的 GAS_URL 同一個），舊部署 AKfycbxDLC… 不再讀。
+          PT_GAS_URL: https://script.google.com/macros/s/AKfycbwFOmaT_WgI1cCUWDBi4rAVhnrAuu1_dtRx2mvIDSlUCL8rVEowTrcWi6uj8gd3wjGE/exec
           TRAINING_URL: https://script.google.com/macros/s/AKfycbxQWQmv4KX4kmS_wDPvoDKCCxITGFhDF9cs7OFv-217oxdC4T-JoavFUmgGKIBI8KeYjA/exec
           PORTAL_URL: https://hua-urban.github.io/
           ETEAM_URL: https://hua-urban.github.io/e-team-grid/
