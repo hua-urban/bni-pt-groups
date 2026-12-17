@@ -90,6 +90,7 @@
       "name": "陳靖薇",
       "profession": "出租房軟裝顧問－雙北區",
       "chains": [
+        "A",
         "B",
         "D"
       ]
@@ -489,7 +490,7 @@
     }
   ],
   "schemaVersion": 2,
-  "rosterVersion": 12,
+  "rosterVersion": 13,
   "effectiveAsOf": "2026-12-17",
-  "contentHash": "9e69f3206673792cb54d3851a44031e9594279af1677bd486c32cae0cb07b8c0"
+  "contentHash": "2db09f5e9ba8e89a66184d747ae9c59809e42d9349555815993737e32c8bab08"
 }
