@@ -91,8 +91,7 @@
       "profession": "出租房軟裝顧問－雙北區",
       "chains": [
         "A",
-        "B",
-        "D"
+        "B"
       ]
     },
     {
@@ -197,7 +196,8 @@
       "name": "蔡明璋",
       "profession": "合法隔套置產投資-台北市大安、中正區",
       "chains": [
-        "A"
+        "A",
+        "B"
       ]
     },
     {
@@ -490,7 +490,7 @@
     }
   ],
   "schemaVersion": 2,
-  "rosterVersion": 13,
+  "rosterVersion": 15,
   "effectiveAsOf": "2026-12-20",
-  "contentHash": "4b57c05cb5d7b44d05a5d206d6fcd24f1d3fbfed4680c3c5bf58495bed24bd73"
+  "contentHash": "9c32bb631490e5f2ba344063dd3a4a67a1f18109b18aa3437a16257d605668e2"
 }
