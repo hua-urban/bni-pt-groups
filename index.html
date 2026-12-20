@@ -556,6 +556,11 @@
 #ptBoardTools { max-width:1400px; margin:28px auto 0; padding:20px 20px 8px; background:transparent; color:#2D3440; text-align:left; border-top:1px solid #dedfe2; scroll-margin-top:16px; }
 #ptBoardTools .eyebrow { display:none; }
 #ptBoardTools h1 { font-family:'Noto Sans TC',sans-serif; font-size:18px; font-weight:700; }
+#ptBoardTools .member-selection-entry { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:12px 0 14px; }
+#ptBoardTools .member-selection-entry a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 16px; border-radius:6px; background:#CF2030; color:#fff; font-size:14px; font-weight:700; }
+#ptBoardTools .member-selection-entry a:hover { background:#A8192A; text-decoration:underline; }
+#ptBoardTools .member-selection-entry a:focus-visible { outline:3px solid #1f6bc1; outline-offset:3px; }
+#ptBoardTools .member-selection-entry p { color:#5A6472; font-size:13px; line-height:1.6; }
 #ptBoardTools .search-wrap { max-width:480px; margin:12px 0 0; padding:0; }
 #ptBoardTools #searchInput { border:1px solid #d0d4da; box-shadow:none; border-radius:8px; }
 #ptBoardTools #searchHint { color:#5A6472; opacity:1; }
@@ -593,6 +598,7 @@
   #ptIntro .pt-recruit-inner { flex-direction:column; align-items:stretch; gap:24px; padding-top:32px; padding-bottom:32px; }
   #ptIntro .pt-recruit-action p { text-align:center; }
   #ptBoardTools { margin-top:20px; padding-left:16px; padding-right:16px; }
+  #ptBoardTools .member-selection-entry { margin-top:10px; }
 }
 @media print { #ptIntro { display:none; } }
 </style>
@@ -668,7 +674,7 @@
   </section>
   <section class="pt-stats" aria-label="分會數據">
     <div class="pt-container pt-stat-grid">
-      <div class="pt-stat"><strong>53 <small>位</small></strong><span>現任夥伴</span></div>
+      <div class="pt-stat"><strong><b id="ptMemberCount">—</b> <small>位</small></strong><span>現任夥伴</span></div>
       <div class="pt-stat"><strong>白金</strong><span>分會等級</span></div>
       <div class="pt-stat"><strong>2026</strong><span>成會年份</span></div>
       <div class="pt-stat"><strong>5 <small>條</small></strong><span>產業鏈</span></div>
@@ -690,6 +696,10 @@
 <header id="ptBoardTools">
   <div class="eyebrow">BNI Hua Urban+ Renewal Chapter</div>
   <h1>PowerTeam 產業鏈分組看板</h1>
+  <div class="member-selection-entry">
+    <a href="https://hua-urban.com/bni-powerteam/?openExternalBrowser=1">會員選組 →</a>
+    <p>依專業與興趣選擇 1 至 2 組，送出後由組長邀請您加入 LINE 群組。</p>
+  </div>
   <div class="search-wrap">
     <input type="text" id="searchInput" placeholder="🔍 找我在哪組（輸入姓名或編號）">
     <div id="searchHint"></div>
@@ -807,6 +817,8 @@ function render(data) {
   LATEST_DATA = data;
   const groups = data.groups || [];
   const members = data.members || [];
+  const memberCount = document.getElementById("ptMemberCount");
+  if (memberCount) memberCount.textContent = String(new Set(members.map(m => String(m.id))).size);
 
   const byCode = {};
   CHAIN_ORDER.forEach(function (c) { byCode[c] = []; });
