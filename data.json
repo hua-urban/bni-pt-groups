@@ -457,6 +457,14 @@
       "chains": [
         "B"
       ]
+    },
+    {
+      "id": 60,
+      "name": "周月卿 Sharon",
+      "profession": "資產傳承顧問-雙北",
+      "chains": [
+        "C"
+      ]
     }
   ],
   "groups": [
@@ -492,7 +500,7 @@
     }
   ],
   "schemaVersion": 2,
-  "rosterVersion": 16,
+  "rosterVersion": 17,
   "effectiveAsOf": "2026-12-30",
-  "contentHash": "634516a5ba268a5ab72d9a9b6cfe177977c2d204736a53b4c356d82d31fdae83"
+  "contentHash": "6d4982f9b5ba59cdb121a7bf231fffaa98acd58ada69424b413ce804e5874846"
 }
